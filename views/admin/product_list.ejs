@@ -1,0 +1,99 @@
+<%- include('navbar.ejs') %>  
+<style>
+    .responsive-table {
+        width: 100vw;
+        max-width: 1100px;
+        margin: 0;
+        border-collapse: collapse;
+        font-size: 1em;
+        background: #fff;
+        overflow-x: auto;
+        box-shadow: 0 2px 8px 0 rgba(0,0,0,0.08);
+    }
+    .responsive-table th, .responsive-table td {
+        padding: 0.7em 0.5em;
+        text-align: center;
+        border-bottom: 1px solid hsl(0, 0%, 93%);
+        white-space: nowrap;
+    }
+    .responsive-table th {
+        background: #222;
+        color: #fff;
+        font-weight: 700;
+        letter-spacing: 0.5px;
+    }
+    .responsive-table tr:last-child td {
+        border-bottom: none;
+    }
+    .responsive-table tr:hover {
+        background: #f8f9fa;
+        transition: background 0.2s;
+    }
+    .responsive-table img {
+        border-radius: 0.3rem;
+        box-shadow: 0 1px 4px 0 rgba(0,0,0,0.10);
+    }
+    @media (max-width: 900px) {
+        .responsive-table th, .responsive-table td {
+            padding: 0.4em 0.2em;
+            font-size: 0.95em;
+        }
+    }
+    .table-wrapper {
+        width: 100vw;
+        overflow-x: auto;
+        margin: 0;
+        padding: 0;
+    }
+</style>
+<div class="table-wrapper">
+<table class="responsive-table">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Market Price</th>
+            <th>Price</th>
+            <th>Brand</th>
+            <th>Style</th>
+            <th>Type</th>
+            <th>Trending</th>
+            <th>For</th>
+            <th>Kid Type</th>
+            <th>Stock</th>
+            <th>Color</th>
+            <th>Image</th>
+            <th>Description</th>
+        </tr>
+    </thead>
+    <tbody>
+        <% for (var i = 0; i < products.length; i++) { %>
+            <tr>
+                <td><%= products[i].product_id %></td>
+                <td><%= products[i].product_name %></td>
+                <td><%= products[i].product_market_price %></td>
+                <td><%= products[i].product_price %></td>
+                <td><%= products[i].product_brand_id %></td>
+                <td><%= products[i].product_style_id %></td>
+                <td><%= products[i].product_type_id %></td>
+                <td><%= products[i].product_is_trending %></td>
+                <td><%= products[i].product_for %></td>
+                <td><%= products[i].product_kid_type || '-' %></td>
+                <td><%= products[i].product_stock %></td>
+                <td><%= products[i].product_color %></td>
+                <td>
+                    <% if (products[i].product_main_image) { %>
+                        <img src="/products/<%= products[i].product_main_image %>" width="50px" />
+                    <% } else { %>
+                        No image
+                    <% } %>
+                </td>
+                <td><%= products[i].product_description %></td>
+            </tr>
+        <% } %>
+    </tbody>
+</table>
+</div>
+
+
+<%- include('footer.ejs') %>

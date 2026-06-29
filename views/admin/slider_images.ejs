@@ -1,0 +1,86 @@
+<%-include('navbar.ejs') %>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+<style>
+    .slider-form-card {
+        background: #fff;
+        border-radius: 1.2rem;
+        box-shadow: 0 8px 32px 0 rgba(0,0,0,0.10);
+        max-width: 500px;
+        margin: 2.5rem auto;
+        padding: 2rem 2rem 1.5rem 2rem;
+    }
+    .slider-form-title {
+        color: #222;
+        font-size: 1.5rem;
+        font-weight: 700;
+        margin-bottom: 1.2rem;
+        text-align: center;
+    }
+    .form-label {
+        font-weight: 600;
+        color: #222;
+        margin-bottom: 0.3rem;
+        display: flex;
+        align-items: center;
+        gap: 0.4em;
+    }
+    .form-label i {
+        font-size: 1.1em;
+        opacity: 0.7;
+    }
+    .form-control {
+        background: #f8f9fa;
+        border: 1.5px solid #222;
+        color: #222;
+        border-radius: 0.7rem;
+        font-size: 1em;
+        padding: 0.7em 1em;
+        margin-bottom: 1rem;
+        box-shadow: 0 1px 4px 0 rgba(0,0,0,0.04);
+        transition: box-shadow 0.2s, border-color 0.2s;
+    }
+    .form-control:focus {
+        border-color: #222;
+        box-shadow: 0 0 0 0.2rem rgba(0,0,0,0.10);
+    }
+    .btn-dark {
+        background: #222;
+        color: #fff;
+        border: none;
+        font-weight: 700;
+        border-radius: 0.7rem;
+        padding: 0.7em 2.5em;
+        transition: background 0.2s, box-shadow 0.2s;
+        box-shadow: 0 2px 8px 0 rgba(0,0,0,0.08);
+    }
+    .btn-dark:hover {
+        background: #444;
+        color: #fff;
+        box-shadow: 0 4px 16px 0 rgba(0,0,0,0.12);
+    }
+</style>
+<div class="slider-form-card">
+    <div class="slider-form-title">Add Slider Image</div>
+    <form action="save_slider" method="post" enctype="multipart/form-data" autocomplete="off">
+        <label for="slider_image" class="form-label"><i class="bi bi-image"></i> Slider Image</label>
+        <input type="file" class="form-control" id="slider_image" name="slider_image" accept="image/*" required>
+
+        <label for="slider_title" class="form-label"><i class="bi bi-type"></i> Slider Title</label>
+        <input type="text" class="form-control" id="slider_title" name="slider_title" required>
+
+        <label for="slider_description" class="form-label"><i class="bi bi-card-text"></i> Slider Description</label>
+        <textarea class="form-control" id="slider_description" name="slider_description" rows="2" required></textarea>
+
+        <label for="slider_button_text" class="form-label"><i class="bi bi-pencil"></i> Button Text</label>
+        <input type="text" class="form-control" id="slider_button_text" name="slider_button_text" required>
+
+        <label for="slider_button_link" class="form-label"><i class="bi bi-link-45deg"></i> Button Link</label>
+        <input type="url" class="form-control" id="slider_button_link" name="slider_button_link" required>
+
+        <div class="text-center mt-3">
+            <button type="submit" class="btn btn-dark">Save Slider</button>
+        </div>
+    </form>
+</div>
+
+<%-include('footer.ejs') %>

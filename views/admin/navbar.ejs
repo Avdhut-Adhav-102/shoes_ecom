@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" href="Astar.png">
+    
+    <title>A STAR SPORTS</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <style>
+        body {
+            background-color: #f8f9fa;
+        }
+        .sidebar {
+            min-height: 100vh;
+            background: #111;
+            color: #fff;
+        }
+        .sidebar .nav-link {
+            color: #fff;
+            font-weight: 500;
+        }
+        .sidebar .nav-link.active, .sidebar .nav-link:hover {
+            background: rgba(255,255,255,0.1);
+            color: #fff;
+        }
+        .sidebar .sidebar-brand {
+            font-size: 1.5rem;
+            font-weight: bold;
+            padding: 1.5rem 1rem;
+            text-align: center;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+        .topbar {
+            background: #fff;
+            min-height: 4rem;
+            border-bottom: 2px solid #000;
+            box-shadow: none;
+            width: 100%;
+            left: 0;
+            position: relative;
+        }
+        .card {
+            border: none;
+            border-radius: 0.5rem;
+            box-shadow: 0 0.15rem 1.75rem 0 rgba(58,59,69,0.15);
+        }
+    </style>
+</head>
+<body>
+    <div class="container-fluid" style="overflow-x: hidden;">
+        <div class="row">
+            <!-- Sidebar -->
+            <nav class="col-md-2 d-md-block sidebar py-3">
+                <div class="sidebar-brand mb-4">
+                    <div style="display: flex; align-items: center; justify-content: center; gap: 0.75rem;">
+                        <span style="font-size: 1.5rem; font-weight: bold; color: #fff;">A STAR SPORTS</span>
+                    </div>
+                </div>
+                <ul class="nav flex-column">
+                    <li class="nav-item mb-2">
+                        <a class="nav-link active" href="/admin"><i class="bi bi-house me-2"></i>Dashboard</a>
+                    </li>
+                    <li class="nav-item mb-2">
+                        <a class="nav-link" href="/admin/user"><i class="bi bi-people me-2"></i>Users</a>
+                    </li>
+                    <li class="nav-item mb-2">
+                        <a class="nav-link" href="/admin/add_products"><i class="bi bi-box-seam me-2"></i>Add_Products</a>
+                    </li>
+                    <li class="nav-item mb-2">
+                        <a class="nav-link" href="/admin/product_list"><i class="bi bi-box-seam me-2"></i>product_list</a>
+                    </li>
+                    <!-- New links for Slider Images, Brands, Styles, Types -->
+                    <li class="nav-item mb-2">
+                        <a class="nav-link" href="/admin/slider_images"><i class="bi bi-images me-2"></i>Slider Images</a>
+                    </li>
+                    <li class="nav-item mb-2">
+                        <a class="nav-link" href="/admin/product_brands"><i class="bi bi-tags me-2"></i>Product Brands</a>
+                    </li>
+                    <li class="nav-item mb-2">
+                        <a class="nav-link" href="/admin/product_styles"><i class="bi bi-palette me-2"></i>Product Styles</a>
+                    </li>
+                    <li class="nav-item mb-2">
+                        <a class="nav-link" href="/admin/product_types"><i class="bi bi-list-ul me-2"></i>Product Types</a>
+                    </li>
+                    <!-- End new links -->
+                    <li class="nav-item mb-2">
+                        <div class="nav-item mb-2">
+                            <a class="nav-link" data-bs-toggle="collapse" href="#ordersMenu" role="button" aria-expanded="false" aria-controls="ordersMenu">
+                                <i class="bi bi-bar-chart me-2"></i>Orders <i class="bi bi-chevron-down ms-auto"></i>
+                            </a>
+                            <div class="collapse ps-4" id="ordersMenu">
+                                <ul class="nav flex-column">
+                                    <li class="nav-item mb-1"><a class="nav-link" href="/admin/orders/pending">Pending</a></li>
+                                    <li class="nav-item mb-1"><a class="nav-link" href="/admin/orders/dispatched">Dispatched</a></li>
+                                    <li class="nav-item mb-1"><a class="nav-link" href="/admin/orders/delivered">Delivered</a></li>
+                                    <li class="nav-item mb-1"><a class="nav-link" href="/admin/orders/canceled">Canceled</a></li>
+                                    <li class="nav-item mb-1"><a class="nav-link" href="/admin/orders/returned">Returned</a></li>
+                                </ul>
+                            </div>
+                        </div>
+                    </li>
+                    <li class="nav-item mb-2">
+                        <a class="nav-link" href="#"><i class="bi bi-gear me-2"></i>Settings</a>
+                    </li>
+                </ul>
+                <div class="mt-auto pt-4">
+                    <hr class="text-white opacity-50 mb-3">
+                    <ul class="nav flex-column">
+                        <li class="nav-item mb-2">
+                            <a class="nav-link" href="#"><i class="bi bi-question-circle me-2"></i>Help</a>
+                        </li>
+                        <li class="nav-item mb-2">
+                            <a class="nav-link" href="/admin/logout"><i class="bi bi-box-arrow-right me-2"></i>Logout</a>
+                        </li>
+                    </ul>
+                </div>
+            </nav>
+            <!-- Main Content -->
+            <main class="col-md-10 ms-sm-auto px-0">
+                <!-- Topbar -->
+                <nav class="navbar topbar mb-4 px-0">
+                    <div class="w-100 d-flex justify-content-between align-items-center" style="min-height: 4rem;">
+                        <form class="d-flex flex-grow-1 me-0" role="search" style="max-width: 400px;">
+                           &nbsp;&nbsp; <input class="form-control" type="search" placeholder="Search..." aria-label="Search">
+                            <button class="btn btn-dark ms-2" type="submit"><i class="bi bi-search"></i></button>
+                        </form>
+                        <div class="d-flex align-items-center gap-3" style="margin-left:300px;">
+                            <div class="dropdown">
+                               
+                                <a class="d-flex align-items-center text-dark text-decoration-none dropdown-toggle" href="#" id="profileDropdown" data-bs-toggle="dropdown" aria-expanded="false">
+                                   
+                                    <div style="width: 32px; height: 32px; background: #eee; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                                        <img src="data:image/png;base64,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" style="width: 24px; height: 24px; object-fit: contain; border-radius: 50%;" alt="User">
+                                    </div>
+                                </a>
+                                <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="profileDropdown">
+                                    <li><a class="dropdown-item" href="#"><i class="bi bi-gear me-2"></i>Settings</a></li>
+                                    <li><hr class="dropdown-divider"></li>
+                                    <li><a class="dropdown-item" href="/admin/logout"><i class="bi bi-box-arrow-right me-2"></i>Logout</a></li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </nav>
+                 
+               
+                
+            

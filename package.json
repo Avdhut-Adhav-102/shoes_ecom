@@ -1,0 +1,24 @@
+{
+  "name": "shoes_ecom",
+  "version": "1.0.0",
+  "description": "shoes ecommerce",
+  "license": "ISC",
+  "author": "Avdhut Adhav",
+  "type": "commonjs",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "dev": "nodemon index.js",
+    "db:init": "node db_init.js",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "dependencies": {
+    "ejs": "^3.1.10",
+    "express": "^5.2.1",
+    "express-fileupload": "^1.5.2",
+    "express-session": "^1.18.2",
+    "mysql": "^2.18.1",
+    "nodemon": "^3.1.14",
+    "route": "^0.2.5"
+  }
+}

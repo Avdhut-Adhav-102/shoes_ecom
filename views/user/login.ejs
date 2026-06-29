@@ -1,0 +1,144 @@
+<%-include('navbar.ejs') %>
+
+<div class="container my-5">
+    <div class="row justify-content-center">
+        <div class="col-12 col-md-8 col-lg-5">
+            <div class="auth-card">
+                <div class="auth-header">
+                    <h2>Welcome Back</h2>
+                    <p class="text-muted">Sign in to your account to continue shopping.</p>
+                </div>
+                <div class="auth-body">
+                    <% if (error) { %>
+                        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                            <i class="bi bi-exclamation-triangle-fill me-2"></i><%= error %>
+                            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                        </div>
+                    <% } %>
+
+                    <% if (success) { %>
+                        <div class="alert alert-success alert-dismissible fade show" role="alert">
+                            <i class="bi bi-check-circle-fill me-2"></i><%= success %>
+                            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                        </div>
+                    <% } %>
+
+                    <form action="/login" method="POST">
+                        <!-- Email Field -->
+                        <div class="mb-4">
+                            <label for="email" class="form-label">Email Address</label>
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="bi bi-envelope"></i></span>
+                                <input type="email" class="form-control" id="email" name="email" placeholder="name@example.com" value="<%= form.email || '' %>" required>
+                            </div>
+                        </div>
+
+                        <!-- Password Field -->
+                        <div class="mb-4">
+                            <div class="d-flex justify-content-between align-items-center mb-1">
+                                <label for="password" class="form-label mb-0">Password</label>
+                                <a href="#" class="auth-link small text-muted">Forgot Password?</a>
+                            </div>
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="bi bi-lock"></i></span>
+                                <input type="password" class="form-control" id="password" name="password" placeholder="Enter your password" required>
+                            </div>
+                        </div>
+
+                        <!-- Remember me -->
+                        <div class="mb-4 form-check">
+                            <input type="checkbox" class="form-check-input" id="remember_me" checked>
+                            <label class="form-check-label text-muted small" for="remember_me">Keep me logged in</label>
+                        </div>
+
+                        <!-- Submit Button -->
+                        <button type="submit" class="btn btn-dark w-100 py-2.5 btn-auth-submit">
+                            <i class="bi bi-box-arrow-in-right me-2"></i> Log In
+                        </button>
+                    </form>
+                </div>
+                <div class="auth-footer text-center mt-4">
+                    <p class="mb-0 text-muted">New customer? <a href="/register" class="auth-link">Create account</a></p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .auth-card {
+        background: #ffffff;
+        border-radius: 1.2rem;
+        box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.08);
+        border: 1px solid rgba(0, 0, 0, 0.05);
+        padding: 2.5rem;
+        transition: transform 0.3s;
+    }
+    
+    .auth-header h2 {
+        font-weight: 700;
+        letter-spacing: 0.5px;
+        color: #000000;
+        margin-bottom: 0.5rem;
+    }
+    
+    .auth-header p {
+        font-size: 0.95rem;
+        margin-bottom: 2rem;
+    }
+    
+    .form-label {
+        font-weight: 600;
+        font-size: 0.9rem;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        color: #212529;
+    }
+    
+    .input-group-text {
+        background: #f8f9fa;
+        border-right: none;
+        color: #6c757d;
+    }
+    
+    .form-control {
+        border-left: none;
+        padding: 0.6rem 1rem;
+    }
+    
+    .form-control:focus {
+        border-color: #dee2e6;
+        box-shadow: none;
+        background: #fdfdfd;
+    }
+    
+    .btn-auth-submit {
+        font-weight: 600;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+        border-radius: 0.5rem;
+        font-size: 0.95rem;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        transition: all 0.2s ease;
+    }
+    
+    .btn-auth-submit:hover {
+        background: #212529;
+        transform: translateY(-2px);
+        box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
+    }
+    
+    .auth-link {
+        color: #000000;
+        font-weight: 600;
+        text-decoration: none;
+        border-bottom: 1px solid transparent;
+        transition: border-color 0.2s;
+    }
+    
+    .auth-link:hover {
+        border-color: #000000;
+    }
+</style>
+
+<%-include('footer.ejs') %>

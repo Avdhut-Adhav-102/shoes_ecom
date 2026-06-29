@@ -1,0 +1,265 @@
+  <%-include('navbar.ejs')%>
+    <div class="container my-4">
+      <div id="sliderCarousel" class="carousel slide" data-bs-ride="carousel">
+        <div class="carousel-inner">
+          <% for (var i = 0; i < sliders.length; i++) { %>
+            <div class="carousel-item <%= i === 0 ? 'active' : '' %>">
+              <img src="/sliders/<%= sliders[i].slider_image %>" class="d-block w-100" alt="<%= sliders[i].slider_title %>">
+              <div class="carousel-caption d-none d-md-block">
+                <h5><%= sliders[i].slider_title %></h5>
+                <p><%= sliders[i].slider_description %></p>
+                <% if (sliders[i].slider_button_text && sliders[i].slider_button_link) { %>
+                  <a href="<%= sliders[i].slider_button_link %>" class="btn btn-primary"><%= sliders[i].slider_button_text %></a>
+                <% } %>
+              </div>
+            </div>
+          <% } %>
+        </div>
+        <button class="carousel-control-prev" type="button" data-bs-target="#sliderCarousel" data-bs-slide="prev">
+          <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+          <span class="visually-hidden">Previous</span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#sliderCarousel" data-bs-slide="next">
+          <span class="carousel-control-next-icon" aria-hidden="true"></span>
+          <span class="visually-hidden">Next</span>
+        </button>
+      </div>
+    </div>
+    <!-- Modern Hero Slider End -->
+    <!-- Animate.css CDN for slider text animation -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+
+    <!-- Trending Products Section -->
+    <section class="py-5 bg-white">
+        <div class="container">
+            <h2 class="section-heading mb-5 text-center">Trending Shoes</h2>
+            <div class="row g-4 justify-content-center">
+                <!-- Product 1 -->
+                 <% for(var i=0;i<trending.length;i++) { %>
+                <div class="col-12 col-sm-6 col-md-4 col-lg-3">
+                    <div class="product-card h-100">
+                        <img src="/products/<%- trending[i].product_main_image %>" class="card-img-top product-img" alt="Basketball Shoes">
+                        <div class="card-body">
+                            <h5 class="product-title"><%- trending[i].product_name %></h5>
+                            <p class="product-category mb-2">Basketball Shoes</p>
+                            <div class="d-flex align-items-center mb-3">
+                                <span class="product-price me-2"><%- trending[i].product_price %></span>
+                                <span class="badge bg-warning text-dark">Trending</span>
+                            </div>
+                            <a href="#" class="btn btn-outline-dark w-100">View Details</a>
+                        </div>
+                    </div>
+                </div>
+                <% }%>
+                
+                
+            </div>
+        </div>
+    </section>
+    
+    <!-- Promotional Banner Section -->
+    <section class="promo-banner py-5">
+      <div class="container">
+        <div class="row align-items-center">
+          <div class="col-md-6 mb-4 mb-md-0">
+            <img src="https://images.unsplash.com/photo-1519125323398-675f0ddb6308?auto=format&fit=crop&w=800&q=80" alt="Promo Banner" class="img-fluid rounded-0" style="max-height:340px;object-fit:cover;">
+          </div>
+          <div class="col-md-6 text-md-start text-center">
+            <h2 class="fw-bold mb-3">Exclusive Offer: 20% Off All New Arrivals!</h2>
+            <p class="mb-4" style="font-size:1.1rem;">Upgrade your style with our latest collection. Limited time only. Shop now and enjoy exclusive savings on premium sportswear and shoes.</p>
+            <a href="/new-arrivals" class="btn btn-dark px-5 py-2 fw-bold">Shop New Arrivals</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Shop by Sports Type Section -->
+    <section class="py-5 bg-white">
+        <div class="container">
+            <h2 class="section-heading mb-5 text-center">Shop by Sports Type</h2>
+            <div class="row g-4 justify-content-center">
+                <!-- Sport 1: Football -->
+                <div class="col-12 col-sm-6 col-md-4 col-lg-3">
+                    <div class="collection-card">
+                        <img src="https://images.unsplash.com/photo-1518098268026-4e89f1a2cd8e?auto=format&fit=crop&w=600&q=80" class="collection-img" alt="Football">
+                        <div class="collection-overlay">
+                            <h3 class="collection-title">Football</h3>
+                            <p class="mb-2">Gear up for the field.</p>
+                            <a href="#" class="text-white text-uppercase fw-bold" style="font-size:0.8rem;">Shop Now</a>
+                        </div>
+                    </div>
+                </div>
+                
+            </div>
+        </div>
+    </section>
+
+    <!-- Shop by Style Section -->
+    <section class="py-5 bg-light">
+        <div class="container">
+            <h2 class="section-heading mb-5 text-center">Shop by Style</h2>
+            <div class="row g-4 justify-content-center">
+                <!-- Style 1: Casual -->
+                <div class="col-12 col-sm-6 col-md-4 col-lg-3">
+                    <div class="collection-card">
+                        <img src="https://images.unsplash.com/photo-1512436991641-6745cdb1723f?auto=format&fit=crop&w=600&q=80" class="collection-img" alt="Casual">
+                        <div class="collection-overlay">
+                            <h3 class="collection-title">Casual</h3>
+                            <p class="mb-2">Relaxed everyday looks.</p>
+                            <a href="#" class="text-white text-uppercase fw-bold" style="font-size:0.8rem;">Shop Now</a>
+                        </div>
+                    </div>
+                </div>
+                <!-- Style 2: Sportswear -->
+                <div class="col-12 col-sm-6 col-md-4 col-lg-3">
+                    <div class="collection-card">
+                        <img src="https://images.unsplash.com/photo-1503342217505-b0a15ec3261c?auto=format&fit=crop&w=600&q=80" class="collection-img" alt="Sportswear">
+                        <div class="collection-overlay">
+                            <h3 class="collection-title">Sportswear</h3>
+                            <p class="mb-2">Active and athletic fits.</p>
+                            <a href="#" class="text-white text-uppercase fw-bold" style="font-size:0.8rem;">Shop Now</a>
+                        </div>
+                    </div>
+                </div>
+                <!-- Style 3: Streetwear -->
+                <div class="col-12 col-sm-6 col-md-4 col-lg-3">
+                    <div class="collection-card">
+                        <img src="https://images.unsplash.com/photo-1515378791036-0648a3ef77b2?auto=format&fit=crop&w=600&q=80" class="collection-img" alt="Streetwear">
+                        <div class="collection-overlay">
+                            <h3 class="collection-title">Streetwear</h3>
+                            <p class="mb-2">Trendy urban fashion.</p>
+                            <a href="#" class="text-white text-uppercase fw-bold" style="font-size:0.8rem;">Shop Now</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Shop by Collection Section -->
+    <section class="py-5 bg-white">
+        <div class="container">
+            <h2 class="section-heading mb-5 text-center">Shop by Collection</h2>
+            <div class="row g-4 justify-content-center">
+                <!-- Collection 1 -->
+                <div class="col-12 col-sm-6 col-md-4 col-lg-3">
+                    <div class="product-card h-100">
+                        <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=600&q=80" class="card-img-top product-img" alt="Classic Collection">
+                        <div class="card-body">
+                            <h5 class="product-title">Classic Collection</h5>
+                            <p class="product-category mb-3">Timeless styles for every occasion.</p>
+                            <a href="#" class="btn btn-outline-dark w-100">Shop Collection</a>
+                        </div>
+                    </div>
+                </div>
+                <!-- Collection 2 -->
+                <div class="col-12 col-sm-6 col-md-4 col-lg-3">
+                    <div class="product-card h-100">
+                        <img src="https://images.unsplash.com/photo-1512436991641-6745cdb1723f?auto=format&fit=crop&w=600&q=80" class="card-img-top product-img" alt="Urban Collection">
+                        <div class="card-body">
+                            <h5 class="product-title">Urban Collection</h5>
+                            <p class="product-category mb-3">Modern looks for city life.</p>
+                            <a href="#" class="btn btn-outline-dark w-100">Shop Collection</a>
+                        </div>
+                    </div>
+                </div>
+                <!-- Collection 3 -->
+                <div class="col-12 col-sm-6 col-md-4 col-lg-3">
+                    <div class="product-card h-100">
+                        <img src="https://images.unsplash.com/photo-1519125323398-675f0ddb6308?auto=format&fit=crop&w=600&q=80" class="card-img-top product-img" alt="Performance Collection">
+                        <div class="card-body">
+                            <h5 class="product-title">Performance Collection</h5>
+                            <p class="product-category mb-3">Engineered for athletes.</p>
+                            <a href="#" class="btn btn-outline-dark w-100">Shop Collection</a>
+                        </div>
+                    </div>
+                </div>
+                <!-- Collection 4 -->
+                <div class="col-12 col-sm-6 col-md-4 col-lg-3">
+                    <div class="product-card h-100">
+                        <img src="https://images.unsplash.com/photo-1465101046530-73398c7f28ca?auto=format&fit=crop&w=600&q=80" class="card-img-top product-img" alt="Limited Edition">
+                        <div class="card-body">
+                            <h5 class="product-title">Limited Edition</h5>
+                            <p class="product-category mb-3">Exclusive drops and rare finds.</p>
+                            <a href="#" class="btn btn-outline-dark w-100">Shop Collection</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- High Discount Products Section -->
+    <section class="py-5 bg-light">
+        <div class="container">
+            <h2 class="section-heading mb-5 text-center" style="color: var(--bv-sale);">High Discount Products</h2>
+            <div class="row g-4 justify-content-center">
+                <!-- Discount Product 1 -->
+                <div class="col-12 col-sm-6 col-md-4 col-lg-3">
+                    <div class="product-card h-100">
+                        <img src="https://images.unsplash.com/photo-1519125323398-675f0ddb6308?auto=format&fit=crop&w=600&q=80" class="card-img-top product-img" alt="Discount Basketball Shoes">
+                        <div class="card-body">
+                            <h5 class="product-title">HoopStar Pro</h5>
+                            <p class="product-category mb-2">Basketball Shoes</p>
+                            <div class="d-flex align-items-center mb-3">
+                                <span class="product-price me-2" style="color: var(--bv-sale);">$59.99</span>
+                                <span class="text-decoration-line-through text-muted me-2">$109.99</span>
+                                <span class="badge bg-danger">45% OFF</span>
+                            </div>
+                            <a href="#" class="btn btn-danger w-100">Shop Now</a>
+                        </div>
+                    </div>
+                </div>
+                <!-- Discount Product 2 -->
+                <div class="col-12 col-sm-6 col-md-4 col-lg-3">
+                    <div class="product-card h-100">
+                        <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=600&q=80" class="card-img-top product-img" alt="Discount Sneakers">
+                        <div class="card-body">
+                            <h5 class="product-title">Urban Sneak</h5>
+                            <p class="product-category mb-2">Unisex Sneakers</p>
+                            <div class="d-flex align-items-center mb-3">
+                                <span class="product-price me-2" style="color: var(--bv-sale);">$39.99</span>
+                                <span class="text-decoration-line-through text-muted me-2">$74.99</span>
+                                <span class="badge bg-danger">47% OFF</span>
+                            </div>
+                            <a href="#" class="btn btn-danger w-100">Shop Now</a>
+                        </div>
+                    </div>
+                </div>
+                <!-- Discount Product 3 -->
+                <div class="col-12 col-sm-6 col-md-4 col-lg-3">
+                    <div class="product-card h-100">
+                        <img src="https://images.unsplash.com/photo-1465101046530-73398c7f28ca?auto=format&fit=crop&w=600&q=80" class="card-img-top product-img" alt="Discount Running Shoes">
+                        <div class="card-body">
+                            <h5 class="product-title">AirMax Runner</h5>
+                            <p class="product-category mb-2">Men's Running Shoes</p>
+                            <div class="d-flex align-items-center mb-3">
+                                <span class="product-price me-2" style="color: var(--bv-sale);">$49.99</span>
+                                <span class="text-decoration-line-through text-muted me-2">$89.99</span>
+                                <span class="badge bg-danger">44% OFF</span>
+                            </div>
+                            <a href="#" class="btn btn-danger w-100">Shop Now</a>
+                        </div>
+                    </div>
+                </div>
+                <!-- Discount Product 4 -->
+                <div class="col-12 col-sm-6 col-md-4 col-lg-3">
+                    <div class="product-card h-100">
+                        <img src="https://images.unsplash.com/photo-1503342217505-b0a15ec3261c?auto=format&fit=crop&w=600&q=80" class="card-img-top product-img" alt="Discount Training Shoes">
+                        <div class="card-body">
+                            <h5 class="product-title">Flex Trainer</h5>
+                            <p class="product-category mb-2">Women's Training Shoes</p>
+                            <div class="d-flex align-items-center mb-3">
+                                <span class="product-price me-2" style="color: var(--bv-sale);">$39.99</span>
+                                <span class="text-decoration-line-through text-muted me-2">$79.99</span>
+                                <span class="badge bg-danger">50% OFF</span>
+                            </div>
+                            <a href="#" class="btn btn-danger w-100">Shop Now</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Footer Section -->
+<%-include('footer.ejs')%>

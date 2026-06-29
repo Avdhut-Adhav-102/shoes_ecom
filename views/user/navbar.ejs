@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Astar Sports | Premium Footwear</title>
+    <!-- Bootstrap 5 CSS CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons CDN -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+    <style>
+        :root {
+            --bv-main: #000000; /* black */
+            --bv-light: #ffffff; /* white */
+            --bv-accent: #f8f9fa; /* light gray */
+            --bv-sale: #ff3e3e;
+            --bv-sale-hover: #c82333;
+            --bv-gray: #e9ecef;
+            --bv-dark-gray: #212529;
+        }
+        
+        body {
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+            background: var(--bv-light);
+            color: var(--bv-main);
+        }
+        
+        /* Navigation */
+        .navbar-custom {
+            background: var(--bv-light);
+            box-shadow: 0 2px 20px rgba(0,0,0,0.08);
+            border-bottom: 1px solid rgba(0,0,0,0.1);
+        }
+        
+        .navbar-brand {
+            font-weight: 700;
+            letter-spacing: 2px;
+            color: var(--bv-main) !important;
+        }
+        
+        .center-nav {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+        }
+        
+        .nav-link {
+            color: var(--bv-main) !important;
+            font-weight: 500;
+            margin: 0 8px;
+            position: relative;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+        }
+        
+        .nav-link:after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: 0;
+            left: 0;
+            background-color: var(--bv-main);
+            transition: width 0.3s;
+        }
+        
+        .nav-link:hover:after, .nav-link.active:after {
+            width: 100%;
+        }
+        
+        .btn-sale {
+            background: var(--bv-sale);
+            color: var(--bv-light);
+            font-weight: 600;
+            border-radius: 20px;
+            padding: 6px 18px;
+            margin-left: 10px;
+            transition: background 0.2s;
+            text-transform: uppercase;
+        }
+        
+        .btn-sale:hover {
+            background: var(--bv-sale-hover);
+            color: var(--bv-light);
+        }
+        
+        /* Carousel Styles */
+        .carousel {
+            border-radius: 1.2rem;
+            box-shadow: 0 8px 32px 0 rgba(0,0,0,0.10);
+            overflow: hidden;
+            margin-bottom: 2rem;
+        }
+        
+        .carousel-item img {
+            object-fit: cover;
+            height: 350px;
+            border-radius: 1.2rem;
+            filter: brightness(0.92);
+            transition: filter 0.3s;
+        }
+        
+        .carousel-caption {
+            background: rgba(0,0,0,0.45);
+            border-radius: 0.7rem;
+            padding: 1.2rem 2rem;
+            left: 10%;
+            right: 10%;
+            bottom: 2.5rem;
+            color: #fff;
+            box-shadow: 0 2px 12px 0 rgba(0,0,0,0.18);
+        }
+        
+        .carousel-caption h5 {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 0.7rem;
+            letter-spacing: 1px;
+            color: #fff;
+            text-shadow: 0 2px 8px rgba(0,0,0,0.18);
+        }
+        
+        .carousel-caption p {
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+            color: #fff;
+            text-shadow: 0 1px 4px rgba(0,0,0,0.12);
+        }
+        
+        .carousel-caption .btn-primary {
+            background: #fff;
+            color: black;
+            border: none;
+            font-weight: 600;
+            border-radius: 0.5rem;
+            padding: 0.6em 2em;
+            box-shadow: 0 2px 8px 0 rgba(0,0,0,0.10);
+            transition: background 0.2s;
+        }
+        
+        .carousel-caption .btn-primary:hover {
+            background:transparent;
+            border:2px solid #e9ecef;
+            color:#fff;
+        }
+        
+        .carousel-control-prev-icon,
+        .carousel-control-next-icon {
+            background-color: transparent !important;
+            border-radius: 50%;
+            box-shadow: none;
+        }
+        
+        .min-vh-75 {
+            min-height: 75vh;
+        }
+        
+        .carousel-content h1 {
+            font-size: 3.5rem;
+            line-height: 1.2;
+            margin-bottom: 1.5rem;
+            color: var(--bv-light);
+            font-weight: 700;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+        
+        .carousel-content p {
+            font-size: 1.25rem;
+            line-height: 1.6;
+            margin-bottom: 2rem;
+            color: rgba(255,255,255,0.9);
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.2);
+        }
+        
+        .carousel-buttons .btn {
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-radius: 0;
+            transition: all 0.3s ease;
+            padding: 12px 30px;
+        }
+        
+        .carousel-image img {
+            max-height: 500px;
+            object-fit: cover;
+            border-radius: 0;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+            border: 10px solid var(--bv-light);
+        }
+        
+        .carousel-indicators {
+            bottom: 30px;
+        }
+        
+        .carousel-indicators button {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.5);
+            border: 2px solid rgba(255, 255, 255, 0.8);
+            margin: 0 5px;
+            transition: all 0.3s ease;
+        }
+        
+        .carousel-indicators button.active {
+            background-color: var(--bv-light);
+            transform: scale(1.2);
+        }
+        
+        /* Product Cards */
+        .product-card {
+            border: none;
+            border-radius: 0;
+            transition: transform 0.3s, box-shadow 0.3s;
+            margin-bottom: 30px;
+            overflow: hidden;
+            background: var(--bv-light);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+        
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+        }
+        
+        .product-img {
+            height: 250px;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+        
+        .product-card:hover .product-img {
+            transform: scale(1.05);
+        }
+        
+        .product-title {
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+        
+        .product-category {
+            color: #6c757d;
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+        }
+        
+        .product-price {
+            font-weight: 700;
+            color: var(--bv-main);
+        }
+        
+        /* Collection Cards */
+        .collection-card {
+            height: 300px;
+            position: relative;
+            overflow: hidden;
+            margin-bottom: 30px;
+        }
+        
+        .collection-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+        
+        .collection-card:hover .collection-img {
+            transform: scale(1.1);
+        }
+        
+        .collection-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 20px;
+            background: linear-gradient(to top, rgba(0,0,0,0.7), transparent);
+            color: var(--bv-light);
+        }
+        
+        /* Promotional Banner */
+        .promo-banner {
+            background: linear-gradient(90deg, var(--bv-gray) 60%, var(--bv-dark-gray) 100%);
+            padding: 60px 0;
+        }
+        
+        /* Section Headings */
+        .section-heading {
+            font-weight: 700;
+            letter-spacing: 1px;
+            margin-bottom: 2rem;
+            text-transform: uppercase;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .section-heading:after {
+            content: '';
+            position: absolute;
+            width: 50%;
+            height: 2px;
+            bottom: -8px;
+            left: 0;
+            background-color: var(--bv-main);
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 991.98px) {
+            .carousel-content h1 {
+                font-size: 2.5rem;
+            }
+            
+            .carousel-content p {
+                font-size: 1.1rem;
+            }
+            
+            .min-vh-75 {
+                min-height: 60vh;
+            }
+        }
+        
+        @media (max-width: 767.98px) {
+            .carousel-content h1 {
+                font-size: 2rem;
+            }
+            
+            .carousel-buttons {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            .carousel-buttons .btn {
+                width: 100%;
+                margin: 0;
+            }
+            
+            .min-vh-75 {
+                min-height: 50vh;
+            }
+            
+            .navbar-nav {
+                margin: 1rem 0;
+            }
+            
+            .center-nav {
+                justify-content: flex-start;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Professional Navbar Start -->
+    <nav class="navbar navbar-expand-lg navbar-custom">
+      <div class="container">
+        <a class="navbar-brand d-flex align-items-center" href="#">
+          <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS6tl_dmDvjKGWYTI8d5uR54UEsrj6bs3Do3g&s" alt="" style="height:36px;width:auto;margin-right:10px;">
+          A STAR SPORTS
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <div class="center-nav">
+            <ul class="navbar-nav mb-2 mb-lg-0">
+              <li class="nav-item">
+                <a class="nav-link" aria-current="page" href="/">
+                  <i class="bi bi-house-door me-1"></i> Home
+                </a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link " aria-current="page" href="/product_list?cat=men">
+                  <i class="bi bi-person-standing me-1"></i> Men
+                </a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="/product_list?cat=women">
+                  <i class="bi bi-gender-female me-1"></i> Women
+                </a>
+              </li>
+              <li class="nav-item dropdown">
+                <a class="nav-link dropdown-toggle" href="#" id="navbarDropdownKids" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                  Kids
+                </a>
+                <ul class="dropdown-menu" aria-labelledby="navbarDropdownKids">
+                  <li><a class="dropdown-item" href="/product_list?cat=KidBoys">Boys</a></li>
+                  <li><a class="dropdown-item" href="/product_list?cat=KidGirls">Girls</a></li>
+                </ul>
+              </li>
+              <li class="nav-item">
+                <a class="btn btn-sale" href="#">
+                  <i class="bi bi-fire me-1"></i> Sale
+                </a>
+              </li>
+            </ul>
+          </div>
+          <form class="d-flex navbar-search" role="search">
+            <div class="input-group">
+              <input class="form-control" type="search" placeholder="Search" aria-label="Search">
+              <button class="btn btn-outline-dark" type="submit">
+                <i class="bi bi-search"></i>
+              </button>
+            </div>
+          </form>
+          <div class="navbar-actions d-flex align-items-center">
+            <a class="nav-link" href="#" title="Wishlist">
+              <i class="bi bi-heart wishlist-icon"></i>
+            </a>
+            <a class="nav-link" href="#" title="Cart">
+              <i class="bi bi-cart cart-icon"></i>
+            </a>
+            <% if (user) { %>
+              <span class="ms-3 text-dark fw-semibold d-flex align-items-center gap-1" title="Logged in as <%= user.email %>">
+                <i class="bi bi-person-circle fs-5"></i> <%= user.username %>
+              </span>
+              <a class="btn btn-outline-dark ms-3" href="/logout"><i class="bi bi-box-arrow-right"></i> Logout</a>
+            <% } else { %>
+              <a class="btn btn-outline-dark ms-3" href="/register">Sign Up</a>
+              <a class="btn btn-dark ms-2" href="/login">Login</a>
+            <% } %>
+          </div>
+        </div>
+      </div>
+    </nav>

@@ -1,0 +1,227 @@
+<%- include('navbar.ejs') %>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+
+<style>
+    body {
+        background: #F5F5FA;
+    }
+    .product-card {
+        background: #fff;
+        border-radius: 1.5rem;
+        box-shadow: 0 8px 32px 0 rgba(121,85,72,0.12);
+        border: none;
+        max-width: 850px;
+        margin: 2.5rem auto;
+        padding-bottom: 1.5rem;
+        position: relative;
+        overflow: hidden;
+        transition: box-shadow 0.3s;
+    }
+    .product-card:hover {
+        box-shadow: 0 12px 40px 0 rgba(0,0,0,0.18);
+    }
+    .product-card-header {
+        background:black;
+        color: #fff;
+        border-top-left-radius: 1.5rem;
+        border-top-right-radius: 1.5rem;
+        padding: 2rem 2.5rem 1.5rem 2.5rem;
+        margin-bottom: 0;
+        box-shadow: 0 2px 8px 0 rgba(121,85,72,0.08);
+    }
+    .form-label {
+        font-weight: 700;
+        color: black;
+        letter-spacing: 0.5px;
+        margin-bottom: 0.35rem;
+        display: flex;
+        align-items: center;
+        gap: 0.4em;
+    }
+    .form-label i {
+        font-size: 1.1em;
+        opacity: 0.7;
+    }
+    .form-control, .form-select {
+        background: #F5F5FA;
+        border: 1.5px solid black;
+        color: black;
+        border-radius: 0.7rem;
+        font-size: 1.05em;
+        padding: 0.7em 1em;
+        box-shadow: 0 1px 4px 0 rgba(121,85,72,0.04);
+        transition: box-shadow 0.2s, border-color 0.2s;
+    }
+    .form-control:focus, .form-select:focus {
+        border-color: black;
+        box-shadow: 0 0 0 0.2rem rgba(121,85,72,0.10);
+    }
+    .btn-dark {
+        background: black;
+        color: #fff;
+        border: none;
+        font-weight: 700;
+        transition: background 0.2s, box-shadow 0.2s;
+        box-shadow: 0 2px 8px 0 rgba(121,85,72,0.08);
+        border-radius: 0.7rem;
+        padding: 0.7em 2.5em;
+    }
+    .btn-dark:hover {
+        background: black;
+        color: #fff;
+        box-shadow: 0 4px 16px 0 rgba(121,85,72,0.12);
+    }
+    .btn-outline-dark {
+        border-radius: 0.7rem;
+        font-weight: 600;
+        padding: 0.5em 1.5em;
+        border-width: 2px;
+        border-color: #795548;
+        color: #795548;
+        background: #F5F5FA;
+    }
+    .btn-outline-dark:hover {
+        background: #795548;
+        color: #fff;
+    }
+    .row.g-3 {
+        margin-top: 0.5rem;
+    }
+    .card-body {
+        padding-top: 2rem !important;
+    }
+    .form-control[type="file"] {
+        padding: 0.4em 1em;
+    }
+    textarea.form-control {
+        min-height: 90px;
+        resize: vertical;
+    }
+    @media (max-width: 900px) {
+        .product-card {
+            max-width: 98%;
+            padding-bottom: 0.5rem;
+        }
+        .product-card-header {
+            padding: 1.2rem 1rem 1rem 1rem;
+        }
+    }
+</style>
+
+<div class="container py-4">
+    <div class="product-card">
+        <div class="product-card-header text-center">
+            <div class="d-flex justify-content-between align-items-center">
+                <h2 class="fw-bold mb-0">Add Product</h2>
+                <a href="/admin/product_list" class="btn btn-outline-light ms-3 text-light">Product List</a>
+            </div>
+        </div>
+        <div class="card-body p-4">
+            <form action="save_product" method="post" enctype="multipart/form-data" autocomplete="off">
+                <div class="row g-3">
+                    <div class="col-md-6 col-lg-4 mb-3">
+                        <label for="product_name" class="form-label"><i class="bi bi-tag"></i> Product Name</label>
+                        <input type="text" class="form-control" id="product_name" name="product_name" required>
+                    </div>
+                    <div class="col-md-6 col-lg-4 mb-3">
+                        <label for="product_market_price" class="form-label"><i class="bi bi-currency-dollar"></i> Market Price</label>
+                        <input type="number" class="form-control" id="product_market_price" name="product_market_price" min="0" required>
+                    </div>
+                    <div class="col-md-6 col-lg-4 mb-3">
+                        <label for="product_price" class="form-label"><i class="bi bi-cash-coin"></i> Product Price</label>
+                        <input type="number" class="form-control" id="product_price" name="product_price" min="0" required>
+                    </div>
+                    <div class="col-md-6 col-lg-4 mb-3">
+                        <label for="product_main_image" class="form-label"><i class="bi bi-image"></i> Main Image</label>
+                        <input type="file" class="form-control" id="product_main_image" name="product_main_image" accept="image/*" required>
+                    </div>
+                    <div class="col-md-6 col-lg-4 mb-3">
+                        <label for="product_is_trending" class="form-label"><i class="bi bi-lightning"></i> Is Trending?</label>
+                        <select class="form-select" name="product_is_trending" id="product_is_trending">
+                            <option value="no">No</option>
+                            <option value="yes">Yes</option>
+                        </select>
+                    </div>
+                    <div class="col-md-6 col-lg-4 mb-3">
+                        <label for="product_brand_id" class="form-label"><i class="bi bi-building"></i> Product Brand</label>
+                        <select class="form-select" id="product_brand_id" name="product_brand_id" required>
+                            <option value="">Select Brand</option>
+                            <% for (var i = 0; i < brands.length; i++) { %>
+                                <option value="<%= brands[i].product_brand_id %>"><%- brands[i].product_brand_name %></option>
+                            <% } %>
+                        </select>
+                    </div>
+                    <div class="col-md-6 col-lg-4 mb-3">
+                        <label for="product_style_id" class="form-label"><i class="bi bi-palette"></i> Product Style</label>
+                        <select class="form-select" id="product_style_id" name="product_style_id" required>
+                            <option value="">Select Style</option>
+                            <% for (var i = 0; i < styles.length; i++) { %>
+                                <option value="<%= styles[i].product_style_id %>"><%- styles[i].product_style_name %></option>
+                            <% } %>
+                        </select>
+                    </div>
+                    <div class="col-md-6 col-lg-4 mb-3">
+                        <label for="product_type_id" class="form-label"><i class="bi bi-box"></i> Product Type</label>
+                        <select class="form-select" id="product_type_id" name="product_type_id" required>
+                            <option value="">Select type</option>
+                            <% for (var i = 0; i < types.length; i++) { %>
+                                <option value="<%= types[i].product_type_id %>"><%- types[i].product_type_name %></option>
+                            <% } %>
+                        </select>
+                    </div>
+                    <div class="col-md-6 col-lg-4 mb-3">
+                        <label for="product_for" class="form-label"><i class="bi bi-person"></i> Product For</label>
+                        <select class="form-select" id="product_for" name="product_for" onchange="showhideKidType()" required>
+                            <option value="male">Male</option>
+                            <option value="female">Female</option>
+                            <option value="kids">Kids</option>
+                        </select>
+                    </div>
+                    <div class="col-md-6 col-lg-4 mb-3">
+                        <label for="product_kid_type" class="form-label"><i class="bi bi-emoji-smile"></i> Kid Type</label>
+                        <select class="form-select" id="product_kid_type" name="product_kid_type" disabled>
+                            <option value="">Select</option>
+                            <option value="boys">Boys</option>
+                            <option value="girls">Girls</option>
+                        </select>
+                    </div>
+                    <div class="col-md-6 col-lg-4 mb-3">
+                        <label for="product_stock" class="form-label"><i class="bi bi-stack"></i> Stock</label>
+                        <input type="number" class="form-control" id="product_stock" name="product_stock" min="0" required>
+                    </div>
+                    <div class="col-md-6 col-lg-4 mb-3">
+                        <label for="product_color" class="form-label"><i class="bi bi-droplet"></i> Product Color</label>
+                        <input type="text" class="form-control" id="product_color" name="product_color">
+                    </div>
+                </div>
+                <div class="mt-3">
+                    <label for="product_description" class="form-label"><i class="bi bi-card-text"></i> Product Description</label>
+                    <textarea class="form-control" id="editor" name="product_description" rows="3" placeholder="Describe the product..."></textarea>
+                </div>
+                <div class="mt-4 text-center">
+                    <button type="submit" class="btn btn-dark btn-lg px-5">Save Product</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- CKEditor 5 Classic CDN -->
+<script src="https://cdn.ckeditor.com/ckeditor5/39.0.1/classic/ckeditor.js"></script>
+<script>
+    function showhideKidType() {
+        var productFor = document.getElementById('product_for').value;
+        var kidTypeSelect = document.getElementById('product_kid_type');
+        kidTypeSelect.disabled = (productFor !== 'kids');
+        if (productFor !== 'kids') kidTypeSelect.value = '';
+    }
+
+    ClassicEditor
+        .create(document.querySelector('#editor'))
+        .catch(error => {
+            console.error(error);
+        });
+</script>
+
+<%- include('footer.ejs') %>
